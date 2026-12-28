@@ -22,26 +22,28 @@ namespace AkisCiz
             yeniSekil.Metin = metin;
             yeniSekil.X = x;
             yeniSekil.Y = y;
-            yeniSekil.Genislik = 150;
-            yeniSekil.Yukseklik = 60;
+            yeniSekil.Genislik = VarsayilanGenislik;
+            yeniSekil.Yukseklik = VarsayilanYukseklik;
 
             sekiller.Add(yeniSekil);
             canvas.Invalidate();
         }
 
+        private void SekilSec(SekilTuru tur)
+        {
+            secilenTur = tur;
+            canvas.Cursor = Cursors.Cross;
+        }
+
         private List<Sekil> sekiller = new List<Sekil>();
         private int siradakiId = 1;
-
+        private SekilTuru? secilenTur = null;
+        private const int VarsayilanGenislik = 150;
+        private const int VarsayilanYukseklik = 60;
 
         public Form1()
         {
             InitializeComponent();
-
-            SekilEkle(SekilTuru.Baslangic, "Başlangıç", 200, 30);
-            SekilEkle(SekilTuru.GirdiCikti, "Sayı Gir", 200, 130);
-            SekilEkle(SekilTuru.Islem, "Toplam = 0", 200, 230);
-            SekilEkle(SekilTuru.Karar, "Sayı > 0", 200, 330);
-            SekilEkle(SekilTuru.Bitis, "Bitiş", 200, 430);
         }
 
         private void canvas_Paint(object sender, PaintEventArgs e)
@@ -109,6 +111,54 @@ namespace AkisCiz
                 }   
             }
             format.Dispose();
+        }
+
+        private void baslangic_btn_Click(object sender, EventArgs e)
+        {
+            SekilSec(SekilTuru.Baslangic);
+        }
+
+        private void bitis_btn_Click(object sender, EventArgs e)
+        {
+            SekilSec(SekilTuru.Bitis);
+        }
+
+        private void islem_btn_Click(object sender, EventArgs e)
+        {
+            SekilSec(SekilTuru.Islem);
+        }
+
+        private void karar_btn_Click(object sender, EventArgs e)
+        {
+            SekilSec(SekilTuru.Karar);
+        }
+
+        private void girdi_cikti_btn_Click(object sender, EventArgs e)
+        {
+            SekilSec(SekilTuru.GirdiCikti);
+        }
+
+        private void canvas_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (secilenTur == null || e.Button != MouseButtons.Left)
+                return;
+
+            int x = e.X - VarsayilanGenislik / 2;
+            int y = e.Y - VarsayilanYukseklik / 2;
+
+            int maxX = canvas.ClientSize.Width - VarsayilanGenislik - 1;
+            int maxY = canvas.ClientSize.Height - VarsayilanYukseklik - 1;
+
+            if (maxX < 1 || maxY < 1)
+                return;
+
+            x = Math.Max(1, Math.Min(x, maxX));
+            y = Math.Max(1, Math.Min(y, maxY));
+
+            SekilEkle(secilenTur.Value, secilenTur.Value.ToString(), x, y);
+
+            secilenTur = null;
+            canvas.Cursor = Cursors.Default;
         }
     }
 }

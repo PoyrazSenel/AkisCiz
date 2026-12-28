@@ -57,11 +57,11 @@
             this.sideLine = new System.Windows.Forms.Panel();
             this.pan = new System.Windows.Forms.Button();
             this.pointer = new System.Windows.Forms.Button();
-            this.tool0 = new System.Windows.Forms.Button();
-            this.tool1 = new System.Windows.Forms.Button();
-            this.tool2 = new System.Windows.Forms.Button();
-            this.tool3 = new System.Windows.Forms.Button();
-            this.tool4 = new System.Windows.Forms.Button();
+            this.baslangic_btn = new System.Windows.Forms.Button();
+            this.bitis_btn = new System.Windows.Forms.Button();
+            this.islem_btn = new System.Windows.Forms.Button();
+            this.karar_btn = new System.Windows.Forms.Button();
+            this.girdi_cikti_btn = new System.Windows.Forms.Button();
             this.tool5 = new System.Windows.Forms.Button();
             this.canvas = new System.Windows.Forms.Panel();
             this.zoomBox = new System.Windows.Forms.Panel();
@@ -376,11 +376,11 @@
             this.sidebar.Controls.Add(this.sideLine);
             this.sidebar.Controls.Add(this.pan);
             this.sidebar.Controls.Add(this.pointer);
-            this.sidebar.Controls.Add(this.tool0);
-            this.sidebar.Controls.Add(this.tool1);
-            this.sidebar.Controls.Add(this.tool2);
-            this.sidebar.Controls.Add(this.tool3);
-            this.sidebar.Controls.Add(this.tool4);
+            this.sidebar.Controls.Add(this.baslangic_btn);
+            this.sidebar.Controls.Add(this.bitis_btn);
+            this.sidebar.Controls.Add(this.islem_btn);
+            this.sidebar.Controls.Add(this.karar_btn);
+            this.sidebar.Controls.Add(this.girdi_cikti_btn);
             this.sidebar.Controls.Add(this.tool5);
             this.sidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.sidebar.Location = new System.Drawing.Point(0, 114);
@@ -468,95 +468,100 @@
             this.pointer.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.pointer.UseVisualStyleBackColor = false;
             // 
-            // tool0
+            // baslangic_btn
             // 
-            this.tool0.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(239)))));
-            this.tool0.FlatAppearance.BorderSize = 0;
-            this.tool0.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.tool0.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(68)))), ((int)(((byte)(90)))));
-            this.tool0.Image = ((System.Drawing.Image)(resources.GetObject("tool0.Image")));
-            this.tool0.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.tool0.Location = new System.Drawing.Point(13, 218);
-            this.tool0.Name = "tool0";
-            this.tool0.Padding = new System.Windows.Forms.Padding(11, 0, 0, 0);
-            this.tool0.Size = new System.Drawing.Size(186, 50);
-            this.tool0.TabIndex = 6;
-            this.tool0.Text = "Başlangıç";
-            this.tool0.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.tool0.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.tool0.UseVisualStyleBackColor = false;
+            this.baslangic_btn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(239)))));
+            this.baslangic_btn.FlatAppearance.BorderSize = 0;
+            this.baslangic_btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.baslangic_btn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(68)))), ((int)(((byte)(90)))));
+            this.baslangic_btn.Image = ((System.Drawing.Image)(resources.GetObject("baslangic_btn.Image")));
+            this.baslangic_btn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.baslangic_btn.Location = new System.Drawing.Point(13, 218);
+            this.baslangic_btn.Name = "baslangic_btn";
+            this.baslangic_btn.Padding = new System.Windows.Forms.Padding(11, 0, 0, 0);
+            this.baslangic_btn.Size = new System.Drawing.Size(186, 50);
+            this.baslangic_btn.TabIndex = 6;
+            this.baslangic_btn.Text = "Başlangıç";
+            this.baslangic_btn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.baslangic_btn.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.baslangic_btn.UseVisualStyleBackColor = false;
+            this.baslangic_btn.Click += new System.EventHandler(this.baslangic_btn_Click);
             // 
-            // tool1
+            // bitis_btn
             // 
-            this.tool1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(239)))));
-            this.tool1.FlatAppearance.BorderSize = 0;
-            this.tool1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.tool1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(68)))), ((int)(((byte)(90)))));
-            this.tool1.Image = ((System.Drawing.Image)(resources.GetObject("tool1.Image")));
-            this.tool1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.tool1.Location = new System.Drawing.Point(13, 271);
-            this.tool1.Name = "tool1";
-            this.tool1.Padding = new System.Windows.Forms.Padding(11, 0, 0, 0);
-            this.tool1.Size = new System.Drawing.Size(186, 50);
-            this.tool1.TabIndex = 7;
-            this.tool1.Text = "Bitiş";
-            this.tool1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.tool1.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.tool1.UseVisualStyleBackColor = false;
+            this.bitis_btn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(239)))));
+            this.bitis_btn.FlatAppearance.BorderSize = 0;
+            this.bitis_btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.bitis_btn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(68)))), ((int)(((byte)(90)))));
+            this.bitis_btn.Image = ((System.Drawing.Image)(resources.GetObject("bitis_btn.Image")));
+            this.bitis_btn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.bitis_btn.Location = new System.Drawing.Point(13, 271);
+            this.bitis_btn.Name = "bitis_btn";
+            this.bitis_btn.Padding = new System.Windows.Forms.Padding(11, 0, 0, 0);
+            this.bitis_btn.Size = new System.Drawing.Size(186, 50);
+            this.bitis_btn.TabIndex = 7;
+            this.bitis_btn.Text = "Bitiş";
+            this.bitis_btn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.bitis_btn.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.bitis_btn.UseVisualStyleBackColor = false;
+            this.bitis_btn.Click += new System.EventHandler(this.bitis_btn_Click);
             // 
-            // tool2
+            // islem_btn
             // 
-            this.tool2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(239)))));
-            this.tool2.FlatAppearance.BorderSize = 0;
-            this.tool2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.tool2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(68)))), ((int)(((byte)(90)))));
-            this.tool2.Image = ((System.Drawing.Image)(resources.GetObject("tool2.Image")));
-            this.tool2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.tool2.Location = new System.Drawing.Point(13, 324);
-            this.tool2.Name = "tool2";
-            this.tool2.Padding = new System.Windows.Forms.Padding(11, 0, 0, 0);
-            this.tool2.Size = new System.Drawing.Size(186, 50);
-            this.tool2.TabIndex = 8;
-            this.tool2.Text = "İşlem";
-            this.tool2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.tool2.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.tool2.UseVisualStyleBackColor = false;
+            this.islem_btn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(239)))));
+            this.islem_btn.FlatAppearance.BorderSize = 0;
+            this.islem_btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.islem_btn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(68)))), ((int)(((byte)(90)))));
+            this.islem_btn.Image = ((System.Drawing.Image)(resources.GetObject("islem_btn.Image")));
+            this.islem_btn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.islem_btn.Location = new System.Drawing.Point(13, 324);
+            this.islem_btn.Name = "islem_btn";
+            this.islem_btn.Padding = new System.Windows.Forms.Padding(11, 0, 0, 0);
+            this.islem_btn.Size = new System.Drawing.Size(186, 50);
+            this.islem_btn.TabIndex = 8;
+            this.islem_btn.Text = "İşlem";
+            this.islem_btn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.islem_btn.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.islem_btn.UseVisualStyleBackColor = false;
+            this.islem_btn.Click += new System.EventHandler(this.islem_btn_Click);
             // 
-            // tool3
+            // karar_btn
             // 
-            this.tool3.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(239)))));
-            this.tool3.FlatAppearance.BorderSize = 0;
-            this.tool3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.tool3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(68)))), ((int)(((byte)(90)))));
-            this.tool3.Image = ((System.Drawing.Image)(resources.GetObject("tool3.Image")));
-            this.tool3.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.tool3.Location = new System.Drawing.Point(13, 377);
-            this.tool3.Name = "tool3";
-            this.tool3.Padding = new System.Windows.Forms.Padding(11, 0, 0, 0);
-            this.tool3.Size = new System.Drawing.Size(186, 50);
-            this.tool3.TabIndex = 9;
-            this.tool3.Text = "Karar";
-            this.tool3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.tool3.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.tool3.UseVisualStyleBackColor = false;
+            this.karar_btn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(239)))));
+            this.karar_btn.FlatAppearance.BorderSize = 0;
+            this.karar_btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.karar_btn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(68)))), ((int)(((byte)(90)))));
+            this.karar_btn.Image = ((System.Drawing.Image)(resources.GetObject("karar_btn.Image")));
+            this.karar_btn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.karar_btn.Location = new System.Drawing.Point(13, 377);
+            this.karar_btn.Name = "karar_btn";
+            this.karar_btn.Padding = new System.Windows.Forms.Padding(11, 0, 0, 0);
+            this.karar_btn.Size = new System.Drawing.Size(186, 50);
+            this.karar_btn.TabIndex = 9;
+            this.karar_btn.Text = "Karar";
+            this.karar_btn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.karar_btn.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.karar_btn.UseVisualStyleBackColor = false;
+            this.karar_btn.Click += new System.EventHandler(this.karar_btn_Click);
             // 
-            // tool4
+            // girdi_cikti_btn
             // 
-            this.tool4.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(239)))));
-            this.tool4.FlatAppearance.BorderSize = 0;
-            this.tool4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.tool4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(68)))), ((int)(((byte)(90)))));
-            this.tool4.Image = ((System.Drawing.Image)(resources.GetObject("tool4.Image")));
-            this.tool4.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.tool4.Location = new System.Drawing.Point(13, 430);
-            this.tool4.Name = "tool4";
-            this.tool4.Padding = new System.Windows.Forms.Padding(11, 0, 0, 0);
-            this.tool4.Size = new System.Drawing.Size(186, 50);
-            this.tool4.TabIndex = 10;
-            this.tool4.Text = "Girdi / Çıktı";
-            this.tool4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.tool4.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.tool4.UseVisualStyleBackColor = false;
+            this.girdi_cikti_btn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(239)))));
+            this.girdi_cikti_btn.FlatAppearance.BorderSize = 0;
+            this.girdi_cikti_btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.girdi_cikti_btn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(68)))), ((int)(((byte)(90)))));
+            this.girdi_cikti_btn.Image = ((System.Drawing.Image)(resources.GetObject("girdi_cikti_btn.Image")));
+            this.girdi_cikti_btn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.girdi_cikti_btn.Location = new System.Drawing.Point(13, 430);
+            this.girdi_cikti_btn.Name = "girdi_cikti_btn";
+            this.girdi_cikti_btn.Padding = new System.Windows.Forms.Padding(11, 0, 0, 0);
+            this.girdi_cikti_btn.Size = new System.Drawing.Size(186, 50);
+            this.girdi_cikti_btn.TabIndex = 10;
+            this.girdi_cikti_btn.Text = "Girdi / Çıktı";
+            this.girdi_cikti_btn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.girdi_cikti_btn.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.girdi_cikti_btn.UseVisualStyleBackColor = false;
+            this.girdi_cikti_btn.Click += new System.EventHandler(this.girdi_cikti_btn_Click);
             // 
             // tool5
             // 
@@ -585,6 +590,7 @@
             this.canvas.Size = new System.Drawing.Size(1068, 566);
             this.canvas.TabIndex = 1;
             this.canvas.Paint += new System.Windows.Forms.PaintEventHandler(this.canvas_Paint);
+            this.canvas.MouseClick += new System.Windows.Forms.MouseEventHandler(this.canvas_MouseClick);
             // 
             // zoomBox
             // 
@@ -714,11 +720,11 @@
         private System.Windows.Forms.Panel sideLine;
         private System.Windows.Forms.Button pan;
         private System.Windows.Forms.Button pointer;
-        private System.Windows.Forms.Button tool0;
-        private System.Windows.Forms.Button tool1;
-        private System.Windows.Forms.Button tool2;
-        private System.Windows.Forms.Button tool3;
-        private System.Windows.Forms.Button tool4;
+        private System.Windows.Forms.Button baslangic_btn;
+        private System.Windows.Forms.Button bitis_btn;
+        private System.Windows.Forms.Button islem_btn;
+        private System.Windows.Forms.Button karar_btn;
+        private System.Windows.Forms.Button girdi_cikti_btn;
         private System.Windows.Forms.Button tool5;
         private System.Windows.Forms.Panel canvas;
         private System.Windows.Forms.Panel zoomBox;

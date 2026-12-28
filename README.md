@@ -13,9 +13,9 @@ AkışÇiz, C# Windows Forms kullanarak geliştirdiğim bir masaüstü uygulamas
 Projenin temel yapısını oluşturdum ve kullanıcı arayüzünü hazırladım. İlerleyen süreçte aşağıdaki özellikleri aşamalı olarak eklemeyi planlıyorum.
 
 - [x] Kullanıcı arayüzü tasarımı
-- [ ] Akış şeması elemanlarının oluşturulması
+- [x] Akış şeması elemanlarının oluşturulması
 - [ ] Şekillerin taşınması ve boyutlandırılması
-- [ ] Şekiller arasında bağlantı kurulması
+- [x] Şekiller arasında bağlantı kurulması
 - [ ] Yakınlaştırma ve çalışma alanında gezinme
 - [ ] Algoritmaların çalıştırılması
 - [ ] Projelerin kaydedilmesi ve yüklenmesi

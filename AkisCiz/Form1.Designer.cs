@@ -62,7 +62,7 @@
             this.islem_btn = new System.Windows.Forms.Button();
             this.karar_btn = new System.Windows.Forms.Button();
             this.girdi_cikti_btn = new System.Windows.Forms.Button();
-            this.tool5 = new System.Windows.Forms.Button();
+            this.baglanti_btn = new System.Windows.Forms.Button();
             this.canvas = new System.Windows.Forms.Panel();
             this.zoomBox = new System.Windows.Forms.Panel();
             this.minus = new System.Windows.Forms.Button();
@@ -381,7 +381,7 @@
             this.sidebar.Controls.Add(this.islem_btn);
             this.sidebar.Controls.Add(this.karar_btn);
             this.sidebar.Controls.Add(this.girdi_cikti_btn);
-            this.sidebar.Controls.Add(this.tool5);
+            this.sidebar.Controls.Add(this.baglanti_btn);
             this.sidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.sidebar.Location = new System.Drawing.Point(0, 114);
             this.sidebar.Name = "sidebar";
@@ -563,23 +563,24 @@
             this.girdi_cikti_btn.UseVisualStyleBackColor = false;
             this.girdi_cikti_btn.Click += new System.EventHandler(this.girdi_cikti_btn_Click);
             // 
-            // tool5
+            // baglanti_btn
             // 
-            this.tool5.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(239)))));
-            this.tool5.FlatAppearance.BorderSize = 0;
-            this.tool5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.tool5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(68)))), ((int)(((byte)(90)))));
-            this.tool5.Image = ((System.Drawing.Image)(resources.GetObject("tool5.Image")));
-            this.tool5.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.tool5.Location = new System.Drawing.Point(13, 483);
-            this.tool5.Name = "tool5";
-            this.tool5.Padding = new System.Windows.Forms.Padding(11, 0, 0, 0);
-            this.tool5.Size = new System.Drawing.Size(186, 50);
-            this.tool5.TabIndex = 11;
-            this.tool5.Text = "Bağlantı";
-            this.tool5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.tool5.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.tool5.UseVisualStyleBackColor = false;
+            this.baglanti_btn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(224)))), ((int)(((byte)(239)))));
+            this.baglanti_btn.FlatAppearance.BorderSize = 0;
+            this.baglanti_btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.baglanti_btn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(68)))), ((int)(((byte)(90)))));
+            this.baglanti_btn.Image = ((System.Drawing.Image)(resources.GetObject("baglanti_btn.Image")));
+            this.baglanti_btn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.baglanti_btn.Location = new System.Drawing.Point(13, 483);
+            this.baglanti_btn.Name = "baglanti_btn";
+            this.baglanti_btn.Padding = new System.Windows.Forms.Padding(11, 0, 0, 0);
+            this.baglanti_btn.Size = new System.Drawing.Size(186, 50);
+            this.baglanti_btn.TabIndex = 11;
+            this.baglanti_btn.Text = "Bağlantı";
+            this.baglanti_btn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.baglanti_btn.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.baglanti_btn.UseVisualStyleBackColor = false;
+            this.baglanti_btn.Click += new System.EventHandler(this.baglanti_btn_Click);
             // 
             // canvas
             // 
@@ -591,6 +592,7 @@
             this.canvas.TabIndex = 1;
             this.canvas.Paint += new System.Windows.Forms.PaintEventHandler(this.canvas_Paint);
             this.canvas.MouseClick += new System.Windows.Forms.MouseEventHandler(this.canvas_MouseClick);
+            this.canvas.MouseDown += new System.Windows.Forms.MouseEventHandler(this.canvas_MouseDown);
             // 
             // zoomBox
             // 
@@ -725,7 +727,7 @@
         private System.Windows.Forms.Button islem_btn;
         private System.Windows.Forms.Button karar_btn;
         private System.Windows.Forms.Button girdi_cikti_btn;
-        private System.Windows.Forms.Button tool5;
+        private System.Windows.Forms.Button baglanti_btn;
         private System.Windows.Forms.Panel canvas;
         private System.Windows.Forms.Panel zoomBox;
         private System.Windows.Forms.Button minus;

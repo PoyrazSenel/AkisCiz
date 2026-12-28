@@ -29,10 +29,138 @@ namespace AkisCiz
             canvas.Invalidate();
         }
 
+        private string VarsayilanMetinGetir(SekilTuru tur)
+        {
+            switch (tur)
+            {
+                case SekilTuru.Baslangic:
+                    return "Başlangıç";
+
+                case SekilTuru.Bitis:
+                    return "Bitiş";
+
+                case SekilTuru.Islem:
+                    return "İşlem";
+
+                case SekilTuru.Karar:
+                    return "Karar";
+
+                case SekilTuru.GirdiCikti:
+                    return "Girdi / Çıktı";
+
+                default:
+                    return "";
+            }
+        }
+
+        private GraphicsPath SekilYoluOlustur(Sekil sekil)
+        {
+            GraphicsPath yol = new GraphicsPath();
+
+            Rectangle alan = new Rectangle(
+                sekil.X, sekil.Y,
+                sekil.Genislik, sekil.Yukseklik);
+
+            switch (sekil.Tur)
+            {
+                case SekilTuru.Baslangic:
+                case SekilTuru.Bitis:
+                    yol.AddEllipse(alan);
+                    break;
+
+                case SekilTuru.Islem:
+                    yol.AddRectangle(alan);
+                    break;
+
+                case SekilTuru.Karar:
+
+                    Point[] kararNoktalari =
+                    {
+                        new Point(alan.X + alan.Width / 2, alan.Y),
+                        new Point(alan.Right, alan.Y + alan.Height / 2),
+                        new Point(alan.X + alan.Width / 2, alan.Bottom),
+                        new Point(alan.X, alan.Y + alan.Height / 2)
+                    };
+
+                    yol.AddPolygon(kararNoktalari);
+                    break;
+
+                case SekilTuru.GirdiCikti:
+
+                    int egim = alan.Width / 6;
+
+                    Point[] girdiCiktiNoktalari =
+                    {
+                        new Point(alan.X + egim, alan.Y),
+                        new Point(alan.Right, alan.Y),
+                        new Point(alan.Right - egim, alan.Bottom),
+                        new Point(alan.X, alan.Bottom)
+                    };
+
+                    yol.AddPolygon(girdiCiktiNoktalari);
+                    break;
+            }
+
+            return yol;
+        }
+
+        private void BaglantiModuAyarla(bool aktif)
+        {
+            baglantiModu = aktif;
+            baglantiKaynagi = null;
+
+            baglanti_btn.UseVisualStyleBackColor = false;
+
+            if (aktif)
+            {
+                baglanti_btn.BackColor = Color.LightSkyBlue;
+                baglanti_btn.FlatAppearance.BorderSize = 2;
+                baglanti_btn.FlatAppearance.BorderColor = Color.RoyalBlue;
+            }
+            else
+            {
+                baglanti_btn.BackColor = Color.White;
+                baglanti_btn.FlatAppearance.BorderSize = 0;
+            }
+        }
+
+        private Sekil SekilBul(Point nokta)
+        {
+            for (int i = sekiller.Count - 1; i >= 0; i--)
+            {
+                Sekil sekil = sekiller[i];
+
+                using (GraphicsPath yol = SekilYoluOlustur(sekil))
+                {
+                    if (yol.IsVisible(nokta))
+                    {
+                        return sekil;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        private Sekil IdIleSekilBul(int id)
+        {
+            foreach (Sekil sekil in sekiller)
+            {
+                if (sekil.Id == id)
+                    return sekil;
+            }
+
+            return null;
+        }
+
         private void SekilSec(SekilTuru tur)
         {
+            BaglantiModuAyarla(false);
+
+            secilenSekil = null;
             secilenTur = tur;
             canvas.Cursor = Cursors.Cross;
+            canvas.Invalidate();
         }
 
         private List<Sekil> sekiller = new List<Sekil>();
@@ -40,6 +168,10 @@ namespace AkisCiz
         private SekilTuru? secilenTur = null;
         private const int VarsayilanGenislik = 150;
         private const int VarsayilanYukseklik = 60;
+        private Sekil secilenSekil = null;
+        private List<Baglanti> baglantilar = new List<Baglanti>();
+        private bool baglantiModu = false;
+        private Sekil baglantiKaynagi = null;
 
         public Form1()
         {
@@ -51,66 +183,56 @@ namespace AkisCiz
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
 
-            StringFormat format = new StringFormat();
-
-            format.Alignment = StringAlignment.Center;
-            format.LineAlignment = StringAlignment.Center;
-
-            foreach (Sekil sekil in sekiller)
+            foreach (Baglanti baglanti in baglantilar)
             {
-                Rectangle alan = new Rectangle(
-                    sekil.X, sekil.Y,
-                    sekil.Genislik, sekil.Yukseklik);
+                Sekil kaynak = IdIleSekilBul(baglanti.KaynakId);
+                Sekil hedef = IdIleSekilBul(baglanti.HedefId);
 
-                g.DrawString(sekil.Metin, canvas.Font,
-                Brushes.Black, alan, format);
+                if (kaynak == null || hedef == null)
+                    continue;
 
-                switch (sekil.Tur)
+                Point baslangic = new Point(
+                    kaynak.X + kaynak.Genislik / 2,
+                    kaynak.Y + kaynak.Yukseklik
+                );
+
+                Point bitis = new Point(
+                    hedef.X + hedef.Genislik / 2,
+                    hedef.Y
+                );
+
+                using (Pen kalem = new Pen(Color.Black, 2.5f))
+                using (AdjustableArrowCap ok = new AdjustableArrowCap(5, 7))
                 {
-                    case SekilTuru.Baslangic:
-                    case SekilTuru.Bitis:
-                        g.DrawEllipse(Pens.Black, alan);
-                        break;
-
-                    case SekilTuru.Islem:
-                        g.DrawRectangle(Pens.Black, alan);
-                        break;
-
-                    case SekilTuru.Karar:
-                        Point[] kararNoktalari =
-                        {
-                            new Point(alan.X + alan.Width / 2, alan.Y),
-
-                            new Point(alan.Right, alan.Y + alan.Height / 2),
-
-                            new Point(alan.X + alan.Width / 2, alan.Bottom),
-
-                            new Point(alan.X, alan.Y + alan.Height / 2)
-                        };
-
-                        g.DrawPolygon(Pens.Black, kararNoktalari);
-                        break;
-
-                    case SekilTuru.GirdiCikti:
-
-                        int egim = alan.Width / 6;
-
-                        Point[] girdiCiktiNoktalari =
-                        {
-                            new Point(alan.X + egim, alan.Y),
-
-                            new Point(alan.Right, alan.Y),
-
-                            new Point(alan.Right - egim, alan.Bottom),
-
-                            new Point(alan.X, alan.Bottom)
-                        };
-
-                        g.DrawPolygon(Pens.Black, girdiCiktiNoktalari);
-                        break;
-                }   
+                    kalem.CustomEndCap = ok;
+                    g.DrawLine(kalem, baslangic, bitis);
+                }
             }
-            format.Dispose();
+
+            using (StringFormat format = new StringFormat())
+            {
+                format.Alignment = StringAlignment.Center;
+                format.LineAlignment = StringAlignment.Center;
+
+                foreach (Sekil sekil in sekiller)
+                {
+                    using (GraphicsPath yol = SekilYoluOlustur(sekil))
+                    {
+                        Pen kalem = sekil == secilenSekil
+                            ? Pens.Blue
+                            : Pens.Black;
+
+                        g.DrawPath(kalem, yol);
+
+                        Rectangle alan = new Rectangle(
+                            sekil.X, sekil.Y,
+                            sekil.Genislik, sekil.Yukseklik);
+
+                        g.DrawString(sekil.Metin, canvas.Font,
+                                     Brushes.Black, alan, format);
+                    }
+                }
+            }
         }
 
         private void baslangic_btn_Click(object sender, EventArgs e)
@@ -155,10 +277,64 @@ namespace AkisCiz
             x = Math.Max(1, Math.Min(x, maxX));
             y = Math.Max(1, Math.Min(y, maxY));
 
-            SekilEkle(secilenTur.Value, secilenTur.Value.ToString(), x, y);
+            string metin = VarsayilanMetinGetir(secilenTur.Value);
+
+            SekilEkle(secilenTur.Value, metin, x, y);
 
             secilenTur = null;
             canvas.Cursor = Cursors.Default;
+        }
+
+        private void canvas_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left || secilenTur != null)
+                return;
+
+            if (baglantiModu)
+            {
+                if (baglantiKaynagi == null)
+                {
+                    baglantiKaynagi = SekilBul(e.Location);
+                    secilenSekil = baglantiKaynagi;
+                    canvas.Invalidate();
+                }
+                else
+                {
+                    Sekil hedef = SekilBul(e.Location);
+
+                    if (hedef == null || hedef == baglantiKaynagi)
+                        return;
+
+                    Baglanti yeniBaglanti = new Baglanti();
+
+                    yeniBaglanti.KaynakId = baglantiKaynagi.Id;
+                    yeniBaglanti.HedefId = hedef.Id;
+
+                    baglantilar.Add(yeniBaglanti);
+
+                    BaglantiModuAyarla(false);
+                    secilenSekil = null;
+                    canvas.Cursor = Cursors.Default;
+                    canvas.Invalidate();
+                }
+
+                return;
+            }
+
+            secilenSekil = SekilBul(e.Location);
+            canvas.Invalidate();
+        }
+
+        private void baglanti_btn_Click(object sender, EventArgs e)
+        {
+            secilenTur = null;
+
+            BaglantiModuAyarla(true);
+
+            baglantiKaynagi = secilenSekil;
+
+            canvas.Cursor = Cursors.Cross;
+            canvas.Invalidate();
         }
     }
 }
